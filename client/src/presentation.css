@@ -1,0 +1,155 @@
+/* KrikBuzz Live — production presentation layer. Existing component semantics and data flows remain unchanged. */
+:root{--ink:#152720;--muted:#64766e;--brand:#0c7354;--line:#dbe5df;--paper:#fff;--surface:#f3f6f4;--accent:#c5f275;color:var(--ink);background:var(--surface);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
+body{min-width:0;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c38c21;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+.topbar{background:#102e27;border-bottom:3px solid #a7dc78;padding:12px max(18px,calc((100vw - 1190px)/2));gap:14px;min-height:72px}
+.brand{letter-spacing:-.025em;font-size:21px;font-weight:800}
+.brand-mark{background:#c5f275;color:#142d25;padding:9px 8px;border-radius:9px;font-weight:900;letter-spacing:-.08em}
+.brand b{color:#c5f275}
+.api-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff28;border-radius:999px;padding:7px 11px;color:#e5f0e9;font-weight:650;white-space:nowrap}
+.api-status::before{content:"";height:7px;width:7px;background:#d6b65e;border-radius:50%;flex:none}
+.api-live::before{background:#a7ef87;box-shadow:0 0 0 3px #a7ef8727}
+.api-offline::before{background:#aebbb6}
+.account-actions{gap:9px;font-size:13px}
+.account-actions button{border-color:#ffffff45;color:#fff;border-radius:9px;font-weight:650;padding:8px 14px}
+.account-actions button:last-child{background:#c5f275;color:#183329;border-color:#c5f275}
+.account-actions button:hover{box-shadow:0 0 0 2px #ffffff30}
+.container{max-width:1230px;padding:32px 20px 64px}
+.match-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.match-intro .eyebrow{color:#497965;letter-spacing:.14em;font-size:10px;margin:0 0 8px}
+.match-intro h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.055em;margin:0 0 8px;font-weight:780}
+.match-intro p:last-child{margin:0;font-size:14px;line-height:1.5;color:#60766a}
+.match-edition{white-space:nowrap;font-size:10px;letter-spacing:.12em;font-weight:800;color:#52695f;padding:7px 10px;border:1px solid #c9d9cf;border-radius:5px}
+.match-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.match-content,.match-rail{min-width:0}
+@media(min-width:980px){.match-shell{grid-template-columns:minmax(0,2.12fr) minmax(265px,1fr)}.match-rail{display:grid;gap:14px}.match-rail .innings-summary,.match-rail .wicket-push{margin-top:0}.match-rail .innings-highlights{grid-template-columns:1fr}}
+.broadcast-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #1a5949;background:radial-gradient(ellipse at 92% 7%,#28674d 0,transparent 45%),linear-gradient(145deg,#0d382f 0,#102c26 70%);color:#f3fcf6;box-shadow:0 15px 40px #12382b20;border-radius:20px;padding:24px 26px}
+.broadcast-card::after{content:"";position:absolute;z-index:-1;right:-57px;top:-106px;width:320px;height:320px;border:1px solid #b3efb01a;border-radius:50%;box-shadow:0 0 0 25px #b3efb00a,0 0 0 50px #b3efb009;pointer-events:none}
+.broadcast-card .match-meta{font-size:10px;color:#bcd4c7;letter-spacing:.075em;line-height:1.5}
+.broadcast-card .waiting{display:inline-flex;align-items:center;gap:6px;background:#ffffff11;border:1px solid #ffffff22;color:#dbece2;white-space:nowrap;padding:6px 9px;font-size:11px}
+.broadcast-card .waiting.is-live{background:#b8ef7b18;border-color:#b8ef7b45;color:#d5f5b3}
+.waiting i{width:7px;height:7px;border-radius:50%;background:#c5f275;box-shadow:0 0 0 3px #c5f27524}
+.broadcast-card h2{font-size:clamp(19px,3vw,25px);margin:18px 0 13px;letter-spacing:-.03em}
+.score-teams{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.score-team{display:flex;gap:8px;align-items:center;padding:8px 11px;background:#ffffff08;border:1px solid #ffffff1b;border-radius:11px;min-width:126px}
+.score-team.batting{border-color:#c5f27572;background:#c5f27513}
+.team-emblem{height:33px;width:39px;display:grid;place-items:center;font-size:11px;font-weight:900;border-radius:7px;color:#fff;background:#356d5d;letter-spacing:.02em}
+.team-ind{background:#234a84;color:#f1f7ff;border-bottom:2px solid #e9a563}
+.team-aus{background:#dfb43f;color:#293826;border-bottom:2px solid #77ab68}
+.score-team strong,.score-team small{display:block;line-height:1.45}
+.score-team strong{font-size:13px;color:#f5fff8}
+.score-team small{font-size:10px;color:#b4cec0}
+.score-main{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.broadcast-card .team{font-size:15px;color:#d5eadc}
+.broadcast-card .team span{color:#acd5ba;font-size:11px}
+.broadcast-card .score{font-size:clamp(57px,7.5vw,85px);line-height:1.04;font-variant-numeric:tabular-nums;letter-spacing:-.085em;color:#fff;margin:4px 0 5px}
+.score-tick{display:inline-block;animation:scoreFlash .34s ease-out}
+.score-divider{font-weight:400;color:#aacabb;padding:0 .035em}
+.score-overs{display:grid;text-align:right;gap:4px;padding-bottom:6px;white-space:nowrap}
+.score-overs strong{color:#e4f4d4;font-size:clamp(30px,4vw,43px);font-weight:760;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.score-overs span,.score-label{font-size:10px;letter-spacing:.11em;font-weight:750;color:#b5d2c3}
+.innings-meter{height:5px;border-radius:20px;overflow:hidden;background:#ffffff18;margin:11px 0 17px}
+.innings-meter span{display:block;height:100%;border-radius:20px;background:#c5f275;transition:width .35s ease}
+.broadcast-card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:15px;border-color:#ffffff22;gap:10px}
+.broadcast-card dl>div+div{border-left:1px solid #ffffff20;padding-left:15px}
+.broadcast-card dt{color:#b9d1c3;font-size:11px}
+.broadcast-card dd{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.batting-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-top:1px solid #ffffff18;margin-top:12px;font-size:12px;color:#d0e5da}
+.batting-line strong{color:#fff}
+.batting-line small{font-size:10px;color:#b5d2bf}
+.chase-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px;font-weight:750;background:#c5f27515;border:1px solid #c5f27538;padding:10px 12px;border-radius:9px;color:#e8f6d9;margin:8px 0}
+.chase-line span{font-weight:500}
+.recent-deliveries{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:11px;border-top:1px solid #ffffff18}
+.delivery-chips{display:flex;gap:7px;flex-wrap:wrap}
+.delivery-chip{display:grid;place-items:center;min-width:29px;height:29px;padding:0 5px;border-radius:8px;background:#ffffff12;border:1px solid #ffffff24;color:#edf8ef;font-variant-numeric:tabular-nums;font-size:12px;font-weight:850}
+.delivery-chip.boundary{background:#c5f275;color:#183627;border-color:#c5f275}
+.delivery-chip.wicket{background:#e9a5ad;color:#541a23;border-color:#e9a5ad}
+.delivery-chip.extra{background:#f2d286;color:#4c3514;border-color:#f2d286}
+.delivery-chip:last-child{animation:ballArrive .3s ease-out}
+.recent-empty{font-size:12px;color:#c4ddd0}
+.broadcast-card .match-result-prominent{background:#c5f275;color:#173729;border:0;border-radius:11px}
+.broadcast-card .match-result-prominent .match-result-meta{color:#294b35}
+@keyframes scoreFlash{from{opacity:.65;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ballArrive{from{opacity:.1;transform:translateY(3px) scale(.92)}to{opacity:1;transform:none}}
+.panel,.innings-summary,.wicket-push,.admin-controls{border:1px solid var(--line);box-shadow:0 3px 14px #15372b07;border-radius:15px}
+.panel{padding:20px;min-width:0}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #e0e8e3;margin-bottom:10px}
+.panel-heading h2{margin:0;font-size:20px;letter-spacing:-.035em}
+.panel-meta{font-size:10px;color:#64796e;font-weight:800;letter-spacing:.08em}
+.tabs{display:flex;gap:3px;padding:0;overflow-x:auto;margin:22px 0 12px;border-bottom:1px solid #cbdacf;scrollbar-width:thin;scroll-padding-inline:7px}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;color:#526f62;padding:12px 13px;min-height:46px;white-space:nowrap;font-size:13px;font-weight:680;flex:0 0 auto;border-bottom:3px solid transparent}
+.tabs button:hover{background:#e5eee8}
+.tabs .selected{background:#e0eee4;color:#125b41;border-bottom-color:#14734e}
+.ball-feed li{grid-template-columns:45px 39px minmax(0,1fr);gap:12px;padding:15px 0}
+.ball-feed li:first-child{border:1px solid #c8ddcd;background:#eef7ee;border-radius:11px;padding:13px 10px;margin:5px 0 8px;animation:ballArrive .25s ease}
+.ball-feed strong{font-size:14px;line-height:1.55}
+.ball-feed small{font-size:11px;color:#647a6c}
+.ball-number{font-weight:700;color:#667d70;font-variant-numeric:tabular-nums}
+.ball-result{width:35px;height:35px;border-radius:9px;font-variant-numeric:tabular-nums}
+.ball-result.wicket{background:#fbe3e6;color:#962736}
+.ball-result.boundary{background:#0c7354;color:#fff}
+.innings-summary,.wicket-push{padding:18px}
+.innings-summary h2,.wicket-push h2{font-size:16px;font-weight:770;letter-spacing:-.025em}
+.innings-highlights li{background:#f3f7f4;border-color:#e3ebe5;border-radius:9px}
+.innings-summary-mode{font-size:10px;font-weight:700;line-height:1.5}
+.innings-summary h3{font-size:14px}
+.wicket-push{gap:12px}
+.wicket-push button{font-size:12px;width:100%}
+.admin-controls{border-left:3px solid #247c57;background:#f9fcf9}
+.admin-controls h2{font-size:19px;letter-spacing:-.025em}
+.admin-actions button:hover,.chat-form button:hover,.auth-primary:hover,.empty button:hover{background:#126444}
+.prediction-summary{border:1px solid #d6e7da;background:#eef7f0;padding:17px 18px;border-radius:12px}
+.prediction-summary>div{flex:1;min-width:0}
+.prediction-summary strong{font-variant-numeric:tabular-nums;letter-spacing:-.045em;font-size:30px}
+.prediction-options button{border-radius:12px;min-height:56px;font-variant-numeric:tabular-nums}
+.prediction-options button:not(:disabled):hover{background:#d3eadb;border-color:#7ba88a}
+.prediction-history li{padding:14px 10px;border-radius:6px}
+.prediction-history li:nth-child(odd){background:#f4f8f5}
+.chat-list{background:#f1f6f3;min-height:240px;padding:12px;scrollbar-width:thin}
+.chat-bubble{box-shadow:0 2px 5px #102e2707}
+.chat-form input,.auth-panel input{border:1px solid #c5d8ca;min-height:44px;border-radius:9px}
+.chat-form button{min-height:44px;font-weight:700}
+.ask-examples button:hover{background:#d8edde}
+.ask-answer{border:1px solid #cde1d0;border-radius:12px;padding:15px 16px}
+.ask-answer small{display:block;color:#5d7568;margin-top:8px;font-size:11px}
+.auth-layout{gap:22px}
+.login-score{border:1px solid #1a5949;background:radial-gradient(ellipse at 92% 3%,#2d7655,#10362c 72%);border-radius:19px}
+.auth-page .auth-panel{border-radius:19px}
+.auth-primary{font-weight:750;min-height:46px}
+@media(max-width:720px){.topbar{padding:11px 13px;gap:9px;min-height:63px}.brand{font-size:18px}.account-actions{gap:5px;font-size:11px}.account-actions button{padding:7px 10px;min-height:40px}.api-status{font-size:10px;padding:5px 8px}.container{padding:23px 13px 38px}.match-intro{margin-bottom:18px;gap:8px}.match-intro h1{font-size:32px}.match-edition{display:none}.match-intro p:last-child{font-size:12px}.broadcast-card{padding:18px 16px;border-radius:16px}.broadcast-card h2{margin:14px 0 12px}.score-team{min-width:0;padding:7px 9px;flex:1}.score-team strong{font-size:12px}.team-emblem{width:33px;height:29px;font-size:10px}.score-teams{margin-bottom:13px}.broadcast-card dl>div+div{padding-left:9px}.broadcast-card dd{font-size:15px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-top:18px}.tabs button{white-space:nowrap;padding:10px 11px;font-size:13px}.panel{padding:15px}.ball-feed li{grid-template-columns:34px 34px minmax(0,1fr);gap:8px}.ball-feed li:first-child{padding:10px 7px}.match-shell{gap:15px}.match-rail .innings-summary{margin-top:0}}
+@media(max-width:370px){.broadcast-card .match-meta{font-size:9px}.broadcast-card .waiting{font-size:9px;padding:5px 6px}.score-teams{gap:6px}.score-team{padding:6px;gap:5px}.team-emblem{width:29px}.score-team strong{font-size:11px}.brand{font-size:16px}.account-actions button{padding:6px 8px}.match-intro h1{font-size:28px}.broadcast-card{padding:14px 12px}.broadcast-card .score{font-size:55px}.broadcast-card dd{font-size:13px}.recent-deliveries{gap:8px}.delivery-chips{gap:4px}.delivery-chip{min-width:25px;height:26px}.ball-result{width:32px;height:32px}.panel-meta{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.team-emblem{background:transparent!important;border:0!important;width:39px;height:29px;padding:0;overflow:hidden;border-radius:4px}
+.team-flag{width:100%;height:100%;object-fit:contain;display:block}
+.team-fallback{color:#e7f2eb;font-weight:800;font-size:11px}
+@media(max-width:720px){
+  .container{padding-top:17px}.match-intro{margin-bottom:14px}.match-intro .eyebrow{margin-bottom:5px}.match-intro h1{margin-bottom:4px;font-size:29px}.match-intro p:last-child{font-size:12px}
+  .broadcast-card{padding:15px}.broadcast-card h2{margin:12px 0 8px}.score-teams{margin-bottom:10px}.score-team{padding:6px 8px}.team-emblem{width:36px;height:27px}
+  .broadcast-card .score{font-size:57px}.innings-meter{margin:7px 0 12px}.broadcast-card dl{padding-top:10px}.batting-line{margin-top:8px;padding:8px 0;gap:5px 9px}.recent-deliveries{padding-top:8px}
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;border:0;overflow:visible;margin:15px 0 10px}.tabs button{grid-column:span 2;white-space:normal;padding:7px 5px;min-height:44px;border-radius:8px;background:#eaf0ec;border:1px solid #dde7df;font-size:12px}.tabs button:nth-child(n+4){grid-column:span 3}.tabs .selected{background:#d8eadd;border-color:#a4c8ae;color:#145c42}
+}
+@media(max-width:370px){.match-intro h1{font-size:27px}.broadcast-card{padding:13px 11px}.score-team strong{font-size:11px}.team-emblem{width:30px;height:24px}}
+/* Keep the live match itself above the fold instead of a marketing hero. */
+.match-intro{align-items:center;margin-bottom:18px}.match-intro h1{font-size:clamp(28px,4vw,37px);letter-spacing:-.045em}.match-intro .eyebrow{margin-bottom:5px}
+.match-edition{background:#e5efe6;color:#275a40;border-color:#c4d9c8;letter-spacing:.07em;display:inline-flex;align-items:center;gap:7px}.match-edition::before{content:"";width:6px;height:6px;border-radius:50%;background:#4c8d5e}
+@media(min-width:721px){.container{padding-top:24px}.broadcast-card{padding:21px 24px}.broadcast-card h2{margin:13px 0 10px}.score-teams{margin-bottom:12px}.broadcast-card .score{font-size:clamp(56px,7.4vw,76px)}.innings-meter{margin:8px 0 12px}.broadcast-card dl{padding-top:12px}.batting-line{margin-top:8px;padding:9px 0}.recent-deliveries{padding-top:9px}.tabs{margin-top:16px}.innings-summary,.wicket-push{border-top:3px solid #b7d6be}}
+@media(max-width:720px){.match-intro{margin-bottom:12px}.match-intro h1{font-size:30px}.match-edition{display:none}}
+.delivery-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;padding-top:10px;border-top:1px solid #ffffff18}
+.delivery-overview .recent-deliveries{display:grid;gap:8px;align-content:start;border:0;padding:0}
+.current-over{min-width:0;border-left:1px solid #ffffff22;padding-left:13px;display:grid;gap:8px;align-content:start}
+.over-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.over-heading strong{font-size:12px;color:#c5f275;font-variant-numeric:tabular-nums}
+.current-over .delivery-chip{font-size:11px}
+.delivery-overview .delivery-chips{gap:5px}
+@media(max-width:520px){.delivery-overview{grid-template-columns:minmax(0,1fr);gap:10px}.current-over{border-left:0;border-top:1px solid #ffffff18;padding:9px 0 0}.delivery-overview .recent-deliveries{display:flex;gap:7px;flex-wrap:wrap}.current-over .over-heading{justify-content:flex-start;gap:12px}.current-over .delivery-chips{gap:5px}}
+.ai-generated-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:750;letter-spacing:.025em;color:#31674f;background:#dfeee4;border:1px solid #c0dcc8;border-radius:20px;padding:3px 7px;margin:0 0 6px;line-height:1.35}.ai-generated-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#478968}.ask-answer .ai-generated-badge{display:table}
+.latest-commentary{border:1px solid #dbe5df;border-top:3px solid #0c7354;background:#fff;border-radius:15px;box-shadow:0 3px 14px #15372b07;padding:15px 16px;min-width:0}
+.latest-commentary-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.latest-commentary-heading h2{font-size:17px;letter-spacing:-.025em;margin:0}
+.commentary-live-tag{color:#27694d;font-size:10px;font-weight:800;background:#e2f1e5;padding:4px 8px;border-radius:20px}
+.latest-commentary-body{display:grid;grid-template-columns:35px minmax(0,1fr);gap:10px;align-items:start}.latest-commentary-body>div{min-width:0}.latest-commentary-meta{font-size:11px;color:#60776b;font-weight:700;margin:0 0 5px;font-variant-numeric:tabular-nums}.latest-commentary-body p{font-size:14px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+.latest-mobile{display:none}
+@media(max-width:979px){.latest-desktop{display:none}.latest-mobile{display:block;margin-top:12px}.latest-commentary{padding:13px 14px}}

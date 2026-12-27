@@ -1,0 +1,15 @@
+{
+  "name": "KrikBuzz Live Match Center",
+  "short_name": "KrikBuzz Live",
+  "description": "Synthetic live cricket demo with offline public scorecard",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0f4f1",
+  "theme_color": "#102d28",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

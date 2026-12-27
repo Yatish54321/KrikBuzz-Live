@@ -1,0 +1,550 @@
+/* Broadcast palette: navy for match focus, blue actions, gold points, green live, red wickets. */
+:root{--ink:#18263d;--muted:#617188;--brand:#255ec8;--line:#d9e3ef;--paper:#fff;--surface:#edf2f8;--accent:#89e4aa;color:var(--ink);background:var(--surface)}
+.topbar{background:linear-gradient(90deg,#111e35,#182b4b);border-bottom-color:#3f79dc}
+.brand-mark{background:#4383ed;color:#fff;box-shadow:0 4px 10px #030e2630}.brand b{color:#8ddabc}
+.api-status{border-color:#ffffff35;color:#e7f0ff}.account-actions button:last-child{background:#3778e6;border-color:#3778e6;color:#fff}.account-actions .signout-button{background:#ffffff0a;color:#eef3ff;border-color:#ffffff45}.account-avatar{background:#dbe9ff;color:#244b86}.account-profile small{color:#b5c9e9}
+.match-intro .eyebrow,.eyebrow{color:#4c6b9d}.match-intro p:last-child{color:#5a6b81}.match-edition{color:#2b507d;border-color:#ccdaed;background:#e1ebf9}.match-edition::before{background:#4689db}
+.broadcast-card{background:radial-gradient(ellipse at 95% 0,#2b558b 0,transparent 52%),linear-gradient(145deg,#172a48,#111c31 75%);border-color:#2c4569;box-shadow:0 16px 36px #0e214426}
+.broadcast-card::after{border-color:#8fb8f52b;box-shadow:0 0 0 25px #8fb8f50c,0 0 0 50px #8fb8f509}
+.broadcast-card .match-meta{color:#c4d2e7}.broadcast-card .waiting{color:#e3ebfb}.broadcast-card .waiting.is-live{color:#baf7d0;background:#52bd7b24;border-color:#4fb77965}.waiting i{background:#7ce29d;box-shadow:0 0 0 3px #74e3a027}
+.score-team{background:#ffffff09;border-color:#ffffff29}.score-team.batting{background:#4e87e222;border-color:#94b8fa80}.score-team small{color:#bbcee8}.score-team strong{color:#fff}
+.broadcast-card .team{color:#d1e2fc}.broadcast-card .team span{color:#aac1e4}.score-divider{color:#9eb5d4}.score-overs strong{color:#c6d9fa}.score-overs span,.score-label{color:#bdd0eb}.innings-meter span{background:linear-gradient(90deg,#5a93f2,#96c9ff)}.broadcast-card dt{color:#c4d2e7}.batting-line{color:#d5e1f2}.batting-line small{color:#bbcee6}
+.chase-line{color:#f5e0b2;background:#e9ae4220;border-color:#f0c15a55}.over-heading strong{color:#ffe19b}.delivery-chip{background:#ffffff0d;border-color:#ffffff30;color:#f0f5ff}.delivery-chip.boundary{background:#80db9c;color:#123a25;border-color:#80db9c}.delivery-chip.wicket{background:#f5a7b6;color:#64192e;border-color:#f5a7b6}.delivery-chip.extra{background:#f7d587;color:#4b381d;border-color:#f7d587}
+.broadcast-card .match-result-prominent{background:#f2cc74;color:#3d2f13}.broadcast-card .match-result-prominent .match-result-meta{color:#59431f}.match-result-notice:not(.match-result-prominent){background:#fff8e8;color:#6d4a13;border-color:#ead5a4}
+.panel,.innings-summary,.wicket-push,.latest-commentary{border-color:#dbe4f0;box-shadow:0 4px 15px #152d5008}
+.latest-commentary{border-top:3px solid #3475d8}.latest-commentary-meta{color:#637591}.commentary-live-tag{background:#e1f6e8;color:#16633b}.innings-summary,.wicket-push{border-top-color:#c8d9f4}.innings-summary-meta{color:#5f7090}.innings-summary-mode{background:#e7effa;color:#375d93}.innings-highlights li{background:#f2f6fb;border-color:#e0e8f4}.innings-highlights li>span{background:#2a5eab}.previous-innings>summary{color:#255ba7}
+.tabs{border-color:#c7d5e7}.tabs button{color:#516784}.tabs button:hover{background:#e1ebfa}.tabs .selected{background:#dce9fd;color:#164a9e;border-bottom-color:#2e6acc}.panel-heading{border-color:#e0e7f0}.panel-title>.tab-icon{background:#e4edfc;color:#245db3}.panel-meta{color:#617796}
+.ball-feed li{border-color:#e3e9f2}.ball-feed li:first-child{border-color:#cbdcf8;background:#edf4ff}.ball-feed li:nth-child(n+2):hover{background:#f4f7fc}.ball-number,.ball-feed small{color:#657b96}.ball-result{background:#e6edf7;color:#304d77}.ball-result.boundary{background:#178552;color:#fff}.ball-result.wicket{background:#fbe4ea;color:#a22144}
+.participation-card{background:linear-gradient(145deg,#e8f0fe,#f6f9fe);border-color:#d3e0f5}.participation-card .eyebrow{color:#486ca9}.participation-card p,.panel-description{color:#546981}.participation-card .participation-button{background:#255fc6;color:#fff}.participation-button:hover{background:#194eae}
+.guest-picks>span{border-color:#ccdbef;background:#fff}.guest-picks strong{color:#255bb0}.guest-picks small{color:#5d7090}
+.prediction-summary{background:linear-gradient(125deg,#172944,#294e82)}.prediction-summary span{color:#c2d5f0}.prediction-summary strong{color:#ffdc8d}.prediction-game{border-color:#dce5f2;background:#f9fbff}.prediction-game .eyebrow{color:#486ca9}.point-rules span{background:#fff6de;border-color:#f2e1b5;color:#705526}.point-rules strong{color:#a7721a}
+.prediction-options button{border-color:#c8d8ef;color:#255ba9;background:white}.prediction-options button.picked{background:#255fc6;border-color:#255fc6;color:#fff}.prediction-options button:not(:disabled):hover{background:#e7f0ff;border-color:#8caee6}.prediction-game [role=status]{color:#215ea7}
+.prediction-history:not(.leaderboard-list) li>span:last-child{color:#285fae}.prediction-history li:nth-child(odd){background:#f2f6fc}.leaderboard-board{border-color:#dce6f2}.leaderboard-caption{background:#e9f0fb;color:#31598b}.score-label-light{color:#5f7393}.leaderboard-list li{border-color:#e4eaf3}.leaderboard-list li.rank-1{background:#fff9e9!important}.rank-1 .rank-number{background:#f5d88c;color:#77571c}.rank-points strong{color:#245ba7}
+.room-indicator{background:#479c67}.panel-context strong{color:#2c4f80}.context-subtitle,.chat-note,.chat-empty span{color:#647896}.chat-list{background:#f0f4fa;border-color:#dce6f3}.chat-empty strong{color:#37577f}.chat-bubble{border-color:#dbe4f0}.chat-own .chat-bubble{background:#dbeafe;border-color:#c3d9f8}.chat-list strong{color:#2b5dab}.chat-form label,.character-count{color:#526987}.chat-form input{background:#f9fbfe;border-color:#ccd9ec}.chat-form button,.empty button,.wicket-push button,.offline-retry{background:#255fc6;border-color:#255fc6}.chat-form button:hover,.empty button:hover{background:#194eae}.latest-message{color:#245ca6;border-color:#c9daf3;background:#edf3fd}
+.ask-intro{background:linear-gradient(120deg,#eeeafe,#eef4fd);border-color:#dfd9f5}.ask-symbol{background:#6652bc}.ask-intro p,.ask-suggestions-label{color:#627491}.ask-examples button{border-color:#cbdaf0;color:#315da4}.ask-examples button:hover{background:#e3edfc}.ask-answer{background:#f0f5fd;border-color:#d4e2f7}.ask-answer p{color:#354f77}.ask-voice-button{background:#e9f0ff;border-color:#cadbf6;color:#2759a6}.ask-voice-button[aria-pressed=true]{background:#255fc6;border-color:#255fc6}.ai-generated-badge{color:#5744a5;background:#eee9ff;border-color:#d9cff5}.ai-generated-badge::before{background:#7863c7}
+.auth-page.login-page{background:radial-gradient(ellipse at 12% 8%,#dde9fa 0,transparent 55%),#edf2f8}.auth-page .auth-panel{border-color:#d8e2f0}.auth-panel .auth-kicker{color:#4e71aa}.auth-kicker i{background:#467bd4}.auth-panel .auth-close{color:#4c638a;background:#edf3fc;border-color:#d9e3f3}.auth-panel #auth-title{color:#172c4d}.auth-panel .auth-intro{color:#61738e}.auth-panel form label{color:#324869}.auth-panel form input{background:#f9fbfe;color:#1e3557;border-color:#ccd9ee}.auth-panel form input:focus{border-color:#4984e7;box-shadow:0 0 0 3px #4b8cf324}.auth-panel .auth-primary{background:#255fc6;border-color:#255fc6;color:#fff}.auth-panel .auth-primary:hover{background:#194eae}.auth-panel .auth-switch{color:#245cba}.auth-panel .auth-guest{color:#657a99}
+.auth-page .login-score{background:radial-gradient(ellipse at 92% 5%,#345d98 0,#23436f 36%,#12233d 80%);border-color:#345484}.auth-page .login-score p,.auth-page .preview-note{color:#c9d9f0}.auth-page .login-score .mini-score{color:#f5f8ff}.auth-page .login-score::before{border-color:#8fb8fa34;box-shadow:0 0 0 26px #9bbdf515,0 0 0 58px #9bbdf50b}.auth-page .join-invite{border-color:#a4bce83d}.auth-page .join-kicker{color:#ffdc9a}.auth-page .prediction-preview span{border-color:#a6c3f456;color:#f0f5ff}.auth-page .prediction-preview small{color:#c1d2ed}.auth-page .join-cta{background:#f0cd7a;color:#3a2a0d}.auth-page .join-cta:hover{background:#ffde9a}
+.admin-controls.admin-operator-panel{border-color:#d7e3f3;border-left-color:#3579d8;background:#f5f8ff;color:#243e64}.admin-operator-panel .operator-emblem{background:#274f89;color:#cfe3ff}.admin-operator-panel .admin-controls-heading .eyebrow{color:#4b70aa}.admin-operator-panel p.operator-description,.admin-operator-panel .operator-action>p{color:#5e7391}.admin-operator-panel .operator-action{border-color:#dce6f4}.admin-operator-panel .operator-action-tag{background:#e6effd;color:#365f9b}.admin-operator-panel .operator-action .admin-trigger{background:#e8f0fe;border-color:#c2d6f6;color:#255bad}.admin-operator-panel .admin-trigger:hover:enabled{background:#dce9ff}.admin-operator-panel .operator-record-fields select{background:#f7faff;border-color:#cad9ec;color:#253e66}.admin-operator-panel .admin-record button{background:#255fc6;border-color:#255fc6}.admin-operator-panel .admin-record button:hover:enabled{background:#194eae}
+@media(max-width:720px){.tabs button{background:#e9eff8;border-color:#d7e2f1;color:#4a6388}.tabs .selected{background:#dbe9ff;border-color:#a8c6f5;color:#184fa4}}
+
+.match-result-notice.winner-india{background:#e7efff;border-color:#b1c7eb;color:#214b91}.match-result-notice.winner-australia{background:#fff4d2;border-color:#e9cd83;color:#74541a}.broadcast-card .match-result-prominent.winner-india{background:linear-gradient(120deg,#1d61c8,#4587e4);color:#fff;border:1px solid #8eb8f5}.broadcast-card .match-result-prominent.winner-india .match-result-meta{color:#eaf2ff}.broadcast-card .match-result-prominent.winner-australia{background:linear-gradient(120deg,#e5ba53,#fae1a0);color:#402a10;border:1px solid #f8df9b}.broadcast-card .match-result-prominent.winner-australia .match-result-meta{color:#5b431a}
+.admin-operator-panel .operator-history{border-color:#d5e2f3;background:#fff}.admin-operator-panel .operator-history-meta{color:#58739c}.admin-operator-panel .operator-history-form input{border-color:#c7d9ee;background:#f8fbff;color:#233e67}.admin-operator-panel .operator-history-form button{background:#255fc6;border-color:#255fc6;color:#fff}.admin-operator-panel .operator-history-result{border-color:#d8e4f4;background:#f8fbff}
+/* App-style action rail: one consistent surface, each tab has its own icon. */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;margin:17px 0 12px;background:#fff;border:1px solid #d9e4f2;border-radius:14px;box-shadow:0 3px 12px #142c4b08;overflow:visible}
+.tabs button,.tabs button:nth-child(n+4){grid-column:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;border:1px solid transparent;border-radius:10px;background:transparent;color:#536d91;font-weight:700;font-size:12px;line-height:1.4;padding:8px 6px;white-space:normal;text-align:center;transition:background-color .18s,color .18s,transform .18s}
+.tabs .tab-icon{display:block;width:19px;height:19px;flex:none}
+.tabs button:hover{background:#eef4fe;color:#2459ab}.tabs button:active{transform:scale(.975)}.tabs .selected{background:#255fc6;border-color:#255fc6;color:#fff;box-shadow:0 4px 10px #2158b32b}.tabs .selected:hover{background:#255fc6;color:white}
+.tabs button:focus-visible{outline-offset:2px;outline-color:#d6a248}
+@media(max-width:720px){
+ .tabs{gap:3px;padding:5px;margin:14px 0 11px;border-radius:16px;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+ .tabs button,.tabs button:nth-child(n+4){flex-direction:column;gap:4px;min-height:58px;padding:7px 3px 6px;border-radius:11px;font-size:11px}
+ .tabs button span{display:none}.tabs button::after{content:attr(data-short);display:block;font-size:10.5px;line-height:1.1;font-weight:750;white-space:nowrap}
+ .tabs .tab-icon{display:block;width:21px;height:21px}.tabs .selected .tab-icon{color:#fff}
+ .panel{border-radius:16px;padding:15px}.panel-heading{padding-bottom:12px}.panel-title h2{font-size:20px}
+}
+@media(max-width:370px){.tabs button::after{font-size:9.5px}.tabs .tab-icon{width:19px;height:19px}.tabs button{min-height:54px}}
+@media(prefers-reduced-motion:reduce){.tabs button:active{transform:none}}
+/* Persistent selected state, including the final two tabs with layout selectors. */
+.tabs button[aria-pressed="true"],.tabs button[aria-pressed="true"]:hover{background:#255fc6;border-color:#255fc6;color:#fff;box-shadow:0 4px 10px #2158b32b}
+.tabs button[aria-pressed="true"] .tab-icon{color:#fff}
+/* Matchup-led scoreboard, with real batting-side accents and a lightweight CSS pitch motif. */
+.broadcast-card{--team-accent:#92bbff;--team-wash:#4f86df26;--team-line:#5f95e9;--team-meter-end:#9fc7ff;padding:22px 24px;background:radial-gradient(ellipse at 95% 0,#24477c 0,transparent 58%),linear-gradient(145deg,#162743,#111c31 76%)}
+.broadcast-card.broadcast-aus{--team-accent:#ffdf97;--team-wash:#e1b84b22;--team-line:#dcb358;--team-meter-end:#ffdc8d;background:radial-gradient(ellipse at 95% 0,#473f32 0,transparent 58%),linear-gradient(145deg,#1f2d46,#111c31 76%)}
+.broadcast-card::after{display:none}
+.broadcast-card h2{margin:12px 0 12px;font-size:23px}
+.score-teams{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:9px;align-items:center;position:relative;margin-bottom:13px}
+.score-team{min-width:0;padding:10px 12px;gap:10px;background:#ffffff06;border:1px solid #d2e4ff20;border-radius:12px;min-height:57px;position:relative}
+.score-team.batting{background:var(--team-wash);border-color:var(--team-line);box-shadow:inset 0 0 0 1px #ffffff07}
+.score-team .team-emblem{width:48px;height:32px;border-radius:5px;flex:none}
+.score-team strong{font-size:15px;line-height:1.3}.score-team small{font-size:11px;margin-top:3px;color:#bbcee5}.score-team.batting small{color:var(--team-accent);font-weight:650}
+.team-versus{grid-column:2;grid-row:1;font-size:10px;letter-spacing:.1em;font-weight:850;color:#a5b5cd;text-align:center}
+.batting-dot{height:7px;width:7px;background:var(--team-accent);border-radius:50%;margin-left:auto;flex:none;box-shadow:0 0 0 3px var(--team-wash)}
+.score-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.5fr);gap:16px;align-items:stretch;border:1px solid #ffffff1b;background:#09172c28;border-radius:14px;padding:16px 17px 14px}
+.score-value-stack{display:grid;align-content:center;min-width:0}.broadcast-card .team{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.broadcast-card .team .score-side-name{font-size:14px;font-weight:800;margin:0;color:#e5eeff}.broadcast-card .team>span:last-child{color:var(--team-accent);font-size:9px;letter-spacing:.11em;font-weight:700;margin:0}
+.broadcast-card .score{font-size:clamp(54px,7.25vw,78px);margin:7px 0 0;letter-spacing:-.085em;line-height:.98}
+.score-overs{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-items:center;text-align:center;gap:7px;background:linear-gradient(140deg,#ffffff0e,#ffffff06);border:1px solid #ffffff19;border-radius:10px;padding:12px 10px}
+.score-overs strong{font-size:clamp(31px,4vw,44px);color:var(--team-accent)}
+.pitch-lines{position:absolute;inset:10px 16%;z-index:-1;border:1px solid #d2e3ff15;border-radius:50%;transform:rotate(-14deg)}
+.pitch-lines::before{content:"";position:absolute;inset:17% 28%;border:1px solid #d1e0ff20;border-radius:4px}.pitch-lines i{position:absolute;left:29%;width:42%;height:1px;background:#c4d8fb26;top:36%}.pitch-lines i:nth-child(2){top:63%}.pitch-lines i:nth-child(3){width:20%;left:40%;top:50%;opacity:.7}
+.innings-meter{background:#ffffff12;margin:10px 0 13px}.innings-meter span{background:linear-gradient(90deg,var(--team-line),var(--team-meter-end))}
+.broadcast-card dl{border-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}.broadcast-card dl>div{padding:10px 12px;background:#ffffff07;border:1px solid #ffffff15;border-radius:9px}.broadcast-card dl>div+div{border-left:1px solid #ffffff15;padding-left:12px}.broadcast-card dt{font-size:10.5px}.broadcast-card dd{margin-top:3px;font-size:17px}
+.broadcast-card .batting-line{border-top:0;margin-top:9px;padding:6px 0}.chase-line{margin-top:7px}
+@media(max-width:720px){.broadcast-card{padding:14px 13px}.broadcast-card h2{font-size:20px;margin:12px 0 9px}.score-teams{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:5px;margin-bottom:10px}.score-team{min-height:50px;padding:7px 6px;gap:6px;border-radius:9px}.score-team .team-emblem{width:35px;height:25px}.score-team strong{font-size:12px}.score-team small{font-size:9px;line-height:1.35}.team-versus{font-size:9px}.batting-dot{width:5px;height:5px}.score-main{padding:12px;gap:9px;grid-template-columns:minmax(0,1fr) minmax(92px,.65fr)}.broadcast-card .score{font-size:54px}.score-overs{padding:9px 6px}.score-overs strong{font-size:31px}.score-overs span{font-size:8px}.broadcast-card dl>div,.broadcast-card dl>div+div{padding:8px 7px}.broadcast-card dt{font-size:10px}.broadcast-card dd{font-size:14px}}
+@media(max-width:370px){.broadcast-card{padding:12px 10px}.score-main{padding:10px;grid-template-columns:minmax(0,1fr) minmax(78px,.55fr)}.broadcast-card .score{font-size:49px}.score-team .team-emblem{width:29px}.score-team strong{font-size:11px}.score-team small{font-size:8px}.batting-dot{display:none}.score-team{gap:5px}}
+/* The pitch is an original line-art backdrop, not an external photo or animation. */
+.stadium-backdrop{position:absolute;right:-4%;top:-5%;height:88%;width:57%;max-width:530px;color:var(--team-accent);opacity:.18;pointer-events:none;z-index:-1;filter:none;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 80%,transparent)}
+.broadcast-card{background-image:radial-gradient(ellipse at 92% 0%,var(--team-wash),transparent 60%),linear-gradient(145deg,#162743,#111c31 76%)}
+.broadcast-card.broadcast-aus{background-image:radial-gradient(ellipse at 92% 0%,var(--team-wash),transparent 60%),linear-gradient(145deg,#1f2d46,#111c31 76%)}
+@media(max-width:720px){.stadium-backdrop{opacity:.11;width:80%;height:70%;right:-19%;top:-1%}}
+/* Restrained broadcast lighting: no illustrative outline behind the score. */
+.broadcast-card,.broadcast-card.broadcast-aus{background:
+  radial-gradient(ellipse at 92% -12%,var(--team-wash) 0,transparent 58%),
+  radial-gradient(ellipse at 60% 125%,#264b7835 0,transparent 48%),
+  linear-gradient(124deg,#14243d 0%,#122038 46%,#101b2f 100%);
+  border:1px solid #314765;
+  box-shadow:0 16px 38px #10244328,inset 0 1px 0 #b1c8ef15;
+}
+.broadcast-card::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(111deg,transparent 52%,#8eb8f40a 71%,transparent 83%),repeating-linear-gradient(120deg,transparent 0,transparent 18px,#96b4e505 18px,#96b4e505 19px);mask-image:linear-gradient(90deg,transparent,#000 80%);opacity:.75}
+.broadcast-card.broadcast-aus{background:radial-gradient(ellipse at 98% -10%,#bd933b38 0,transparent 55%),radial-gradient(ellipse at 60% 125%,#29457532,transparent 50%),linear-gradient(124deg,#1c2b44,#132137 51%,#101b2d)}
+.score-main{background:linear-gradient(120deg,#0a172c33,#13294424);border-color:#d2e4ff16}
+.score-overs{background:linear-gradient(135deg,#b4ccfe0d,#ffffff04)}
+.pitch-lines{opacity:.55}
+/* Public match insight, not internal sequence counters. */
+.score-rates{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff16;padding:4px 2px 10px;color:#c4d2e7}
+.score-rates span{display:flex;align-items:center;gap:9px;font-size:12px}.score-rates strong{font-size:17px;letter-spacing:-.025em;color:var(--team-accent);font-variant-numeric:tabular-nums}
+.score-rates span:nth-child(2) strong{color:#f5d98f}.operator-stats{display:flex;gap:9px;margin:10px 0 12px}.operator-stats>div{flex:1;min-width:0;background:#eef4fd;border:1px solid #d6e3f6;border-radius:9px;padding:9px 12px}.operator-stats span{display:block;font-size:11px;color:#587093}.operator-stats strong{display:block;margin-top:3px;font-size:16px;color:#255aa8;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.score-rates{padding-bottom:9px;gap:8px}.score-rates span{font-size:11px}.score-rates strong{font-size:16px}.operator-stats>div{padding:8px 9px}}
+/* Match insight rail: restrained, varied emphasis and a clear disclosure interaction. */
+.match-rail{gap:12px}.rail-card-heading{display:flex;align-items:center;gap:9px;min-width:0}.rail-card-heading h2{margin:0;letter-spacing:-.025em;font-size:16px;line-height:1.25}
+.rail-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px #ffffff50}.rail-icon svg{height:19px;width:19px}
+.commentary-icon{background:#e5eeff;color:#2862cc}.innings-icon{background:#e9e6fa;color:#6353a8}.notification-icon{background:#fff0cf;color:#a87520}
+.latest-commentary,.innings-summary,.wicket-push{border-top:1px solid #dae5f1;border-radius:16px;padding:16px;background:linear-gradient(170deg,#fff,#fbfcff)}
+.latest-commentary{border-left:3px solid #3f80e3}.latest-commentary-heading{margin-bottom:13px;align-items:center}.commentary-live-tag{background:#e6f4e9;color:#247146;display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:5px 7px}.commentary-live-tag::before{content:"";height:6px;width:6px;background:#4ca36c;border-radius:50%}
+.latest-commentary-body{align-items:start;background:#f3f7fd;border:1px solid #e2ebf9;border-radius:11px;padding:11px;gap:10px}.latest-commentary-body .ball-result{border-radius:7px}.latest-commentary-body p{line-height:1.5;color:#273c5c;font-weight:550;font-size:13px}.latest-commentary-meta{font-size:11px;color:#647b9d}
+.innings-summary>.rail-card-heading{margin-bottom:14px}.innings-highlight-block h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:12px 0 10px;font-size:16px;color:#253f64;letter-spacing:-.02em}.innings-highlight-block h3 span{color:#6d819e;font-size:11px;font-weight:600;letter-spacing:0}
+.innings-summary-meta{gap:6px 8px;font-size:10px;font-weight:650}.innings-summary-mode{border-radius:6px;background:#edf2fa;color:#58729a;font-size:9px;padding:4px 7px}.innings-summary-mode.summary-ai{background:#eee7fe;color:#6650b2}
+.innings-highlights{display:grid;grid-template-columns:1fr;gap:6px}.innings-highlights li{display:grid;grid-template-columns:23px minmax(0,1fr);gap:9px;padding:10px;border-radius:10px;border:1px solid #e5e8f2;background:#f7f8fc;color:#334967;font-size:12.5px;line-height:1.5}.innings-highlights li>span{width:23px;height:23px;border-radius:8px;color:#6554a9;background:#ece8fa;font-size:11px;line-height:1}
+.previous-innings{margin-top:11px;border-top:0;padding-top:0}.previous-innings>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;border:1px solid #dbe4ef;border-radius:10px;padding:10px 11px;background:#fff;color:#395a88;cursor:pointer}.previous-innings>summary::-webkit-details-marker{display:none}.previous-innings>summary span{display:grid;gap:3px}.previous-innings>summary strong{font-size:12px}.previous-innings>summary small{font-size:10px;color:#687d9b;font-weight:500}.innings-chevron{transition:transform .2s ease;flex:none}.previous-innings[open] .innings-chevron{transform:rotate(180deg)}.previous-innings[open]>summary{margin-bottom:11px;background:#edf3fa;border-color:#cbdcf1}
+.wicket-push .rail-card-heading{margin-bottom:9px}.wicket-push p{color:#64748c;font-size:12px;line-height:1.55}.wicket-push button{background:#255fc6;color:#fff}.wicket-push .wicket-push-off{background:#e6efff;color:#245aa9;border-color:#ccdcfa}
+@media(max-width:720px){.latest-commentary,.innings-summary,.wicket-push{padding:13px}.rail-icon{width:30px;height:30px}.rail-card-heading h2{font-size:16px}.innings-highlights li{padding:9px}.latest-commentary-body{padding:9px}}
+/* Account actions: understated secondary and confident primary. */
+.account-actions button.account-signin,.account-actions button.account-signup{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;border-radius:999px;padding:9px 15px;white-space:nowrap;font-weight:700;font-size:13px}
+.account-actions button.account-signin{color:#e7efff;background:#ffffff09;border-color:#ffffff35}
+.account-actions button.account-signin:hover{background:#ffffff16;border-color:#b7cdf67d;box-shadow:none}
+.account-actions button.account-signup{color:#fff;background:linear-gradient(135deg,#4c88f0,#2865cd);border-color:#528bf1;box-shadow:0 3px 12px #06152c31}
+.account-actions button.account-signup:hover{background:linear-gradient(135deg,#6199f5,#3475df);box-shadow:0 3px 15px #244fa145}
+.account-actions button svg{width:16px;height:16px;flex:none}
+@media(max-width:550px){.account-actions button.account-signin,.account-actions button.account-signup{padding:8px 11px;min-height:38px;font-size:11px;gap:3px}.account-actions button svg{display:none}}
+@media(max-width:360px){.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 12px}.topbar .brand{font-size:17px}.topbar .api-status{justify-self:end}.topbar .account-actions{grid-column:1/-1;display:flex;flex-wrap:nowrap;justify-content:flex-end}.account-actions button.account-signin,.account-actions button.account-signup{min-height:34px;padding:6px 14px}}
+/* Auth: both cards fit laptop viewports without hiding any form content. */
+.auth-page.login-page{background:radial-gradient(ellipse at 12% 12%,#d9eaf9 0,transparent 54%),radial-gradient(ellipse at 89% 95%,#dbe8f7 0,transparent 48%),linear-gradient(135deg,#f3f7fd,#e8eff8);min-height:calc(100dvh - 72px)}
+.auth-page .login-score{background:radial-gradient(ellipse at 94% 5%,#345c8f 0,transparent 49%),linear-gradient(140deg,#192f50,#14213a 85%)}
+.auth-page .login-score::before{opacity:.65}
+@media(min-width:760px) and (max-height:850px){
+ .auth-page.login-page{padding:16px 20px;place-items:center}
+ .auth-page.login-page .auth-layout{max-width:940px;gap:16px}
+ .auth-page .auth-panel,.auth-page .login-score{padding:24px}
+ .auth-panel .auth-heading{margin:0 0 12px}
+ .auth-panel #auth-title{font-size:30px;margin-bottom:5px}
+ .auth-panel .auth-intro{font-size:13px;margin-bottom:14px;line-height:1.45}
+ .auth-panel form{gap:10px}
+ .auth-panel form label{gap:5px}
+ .auth-panel form input{min-height:44px;padding:9px 12px;font-size:14px}
+ .auth-panel .auth-primary{min-height:44px;margin-top:1px}
+ .auth-panel .auth-switch{min-height:35px;margin-top:9px}
+ .auth-panel .auth-guest{margin-top:5px;padding-top:10px;font-size:11px}
+ .auth-page .login-score h2{margin:13px 0 5px;font-size:23px}
+ .auth-page .login-score .mini-score{font-size:56px;margin:7px 0}
+ .auth-page .join-invite{margin-top:16px;padding-top:16px}
+ .auth-page .join-invite h3{font-size:22px;margin:5px 0 7px}
+ .auth-page .prediction-preview{margin:10px 0 9px}
+ .auth-page .prediction-preview span{padding:9px 5px;font-size:18px}
+ .auth-page .join-cta{margin-top:12px;min-height:42px}
+}
+@media(min-width:760px) and (max-height:650px){
+ .auth-page.login-page{padding:8px 16px;min-height:calc(100dvh - 72px)}
+ .auth-page.login-page .auth-layout{gap:12px;max-width:875px}
+ .auth-page .auth-panel,.auth-page .login-score{padding:17px 21px;border-radius:18px}
+ .auth-panel .auth-heading{margin-bottom:7px}
+ .auth-panel .auth-close{padding-block:4px;min-height:29px}
+ .auth-panel #auth-title{font-size:26px;margin-bottom:4px}
+ .auth-panel .auth-intro{font-size:12px;margin-bottom:9px;line-height:1.35}
+ .auth-panel form{gap:7px}
+ .auth-panel form label{gap:3px;font-size:12px}
+ .auth-panel form input{min-height:41px;padding:8px 10px;font-size:13px}
+ .auth-panel .auth-primary{min-height:42px}
+ .auth-panel .auth-switch{margin-top:5px;min-height:31px;font-size:12px}
+ .auth-panel .auth-guest{margin-top:3px;padding-top:7px;font-size:10px}
+ .auth-page .login-score h2{font-size:21px;margin:9px 0 5px}
+ .auth-page .login-score p{margin:4px 0;font-size:12px}
+ .auth-page .login-score .mini-score{font-size:49px;margin:4px 0}
+ .auth-page .join-invite{margin-top:12px;padding-top:10px}
+ .auth-page .join-invite h3{font-size:19px;margin:4px 0 6px}
+ .auth-page .prediction-preview{margin:8px 0;gap:6px}
+ .auth-page .prediction-preview span{padding:8px 5px;font-size:16px}
+ .auth-page .preview-note{font-size:11px;line-height:1.4}
+ .auth-page .join-cta{min-height:39px;margin-top:8px}
+}
+/* Both teams have their own flags and accent borders. Batting is a separate state. */
+.score-team-ind{border-color:#5a8feb6b}.score-team-aus{border-color:#d6af586b}.score-team-ind.batting{border-color:#8ab4ff;background:#4f86df26}.score-team-aus.batting{border-color:#edc66f;background:#e1b84b22}
+.score-team-ind .team-emblem{box-shadow:0 0 0 1px #85b1fb60}.score-team-aus .team-emblem{box-shadow:0 0 0 1px #e4bd6b60}
+@media(min-width:760px){
+ #root:has(.auth-page.login-page){min-height:100dvh;display:flex;flex-direction:column}
+ #root:has(.auth-page.login-page)>.topbar{flex:0 0 auto}
+ #root:has(.auth-page.login-page)>.auth-page.login-page{min-height:0;flex:1 0 auto;padding-block:12px}
+ .auth-page .auth-panel{padding-top:22px;padding-bottom:20px}
+ .auth-panel .auth-heading{margin-bottom:10px}.auth-panel .auth-intro{margin-bottom:12px}.auth-panel .auth-guest{margin-top:5px;padding-top:9px}
+}
+@media(min-width:760px) and (max-height:650px){
+ #root:has(.auth-page.login-page)>.auth-page.login-page{padding-block:5px}
+ .auth-page .auth-panel{padding-top:13px;padding-bottom:13px}
+ .auth-panel .auth-heading{margin-bottom:6px}.auth-panel .auth-intro{margin-bottom:7px}
+ .auth-panel .auth-guest{margin-top:3px;padding-top:6px}
+}
+/* Final authentication ambience, without distracting illustrations or layout shifts. */
+.auth-page.login-page{
+ background:radial-gradient(ellipse at 12% 13%,#bfd8f569 0,transparent 48%),
+ radial-gradient(ellipse at 91% 89%,#d2c9f35e 0,transparent 44%),
+ linear-gradient(128deg,#edf5fd 0%,#f7f9fd 48%,#e7edf8 100%);
+}
+.auth-page .auth-panel{box-shadow:0 20px 45px #25416613,0 2px 7px #1b345309;border-color:#d7e2f0}
+.auth-page .login-score{background:radial-gradient(ellipse at 100% -4%,#426aab64 0,transparent 54%),linear-gradient(135deg,#1c3255,#14233d 78%);box-shadow:0 20px 40px #19345d22;border-color:#355584}
+.auth-page .login-score::before{opacity:.3}/* Original night-match artwork, integrated rather than repeating flat gradients. */
+.broadcast-card,.broadcast-card.broadcast-aus{
+  background-color:#101c31;
+  background-image:linear-gradient(90deg,#0b1831ed 0%,#10223b85 52%,#0a192e36 100%),url("/score-stadium-night.jpg");
+  background-size:cover;background-position:center,right center;background-repeat:no-repeat;
+  border:1px solid #456182;box-shadow:0 18px 42px #12274824,inset 0 1px 0 #b3d2ff23;
+}
+.broadcast-card.broadcast-aus{background-image:linear-gradient(90deg,#142137ef 0%,#16243a83 52%,#342a1836 100%),url("/score-stadium-night.jpg")}
+.broadcast-card::before{background:linear-gradient(180deg,#121f3418,#08142654);mask-image:none;opacity:1}
+.score-main{background:linear-gradient(110deg,#101e33c9,#172840a6);border-color:#dce8ff24}
+.score-team{backdrop-filter:none;background:#14243dbb}.score-team-ind.batting{background:#274d85c9}.score-team-aus.batting{background:#564b2ac9}
+.score-overs{background:#14243eb8}
+.score-team .team-emblem{display:grid;place-items:center;flex:0 0 48px;width:48px;height:34px;padding:3px;background:#09182a40;border:1px solid #7790b84c;box-shadow:none;border-radius:7px;overflow:hidden}
+.score-team-ind .team-emblem{border-color:#86aefc6d}.score-team-aus .team-emblem{border-color:#dabf7e75}
+.team-flag{display:block;width:100%;height:100%;object-fit:contain;overflow:visible}
+@media(max-width:720px){
+ .broadcast-card,.broadcast-card.broadcast-aus{background-position:center,70% center;background-image:linear-gradient(90deg,#0c192de8 0%,#0b1b31a3 100%),url("/score-stadium-night.jpg")}
+ .score-team .team-emblem{flex-basis:36px;width:36px;height:28px;padding:2px}
+}
+@media(max-width:370px){.score-team .team-emblem{flex-basis:31px;width:31px;height:25px;padding:2px}}
+
+/* Final real-photo background. Original dimensions preserved; only CSS crop and tint. */
+.broadcast-card,.broadcast-card.broadcast-aus{
+ background-image:linear-gradient(90deg,#0b172cf5 0%,#11223de2 42%,#0c2039ae 100%),url("/score-stadium-night.jpg");
+ background-position:center,center 58%;background-size:cover,cover;
+}
+.broadcast-card.broadcast-aus{background-image:linear-gradient(90deg,#142137f5 0%,#182a3dde 42%,#3b3025b5 100%),url("/score-stadium-night.jpg")}
+.broadcast-card::before{background:linear-gradient(180deg,#0c182648,#0914266b);opacity:1}
+.score-main{background:#101e33bc}.score-overs{background:#162843a6}.pitch-lines{display:none}
+.score-team .team-emblem{padding:0!important;flex:0 0 46px;width:46px;height:32px;border-radius:7px;background:#11243a;box-shadow:none;overflow:hidden}
+.score-team-ind .team-emblem{background:#fff}.score-team-aus .team-emblem{background:#012169}
+.score-team .team-flag{width:100%;height:100%;display:block;border-radius:6px;overflow:hidden}
+@media(max-width:720px){
+ .broadcast-card,.broadcast-card.broadcast-aus{background-position:center,66% center;background-image:linear-gradient(90deg,#0e1b30ed,#142940d4),url("/score-stadium-night.jpg")}
+ .score-team .team-emblem{flex-basis:35px;width:35px;height:25px;border-radius:6px}
+ .score-team .team-flag{border-radius:5px}
+}
+@media(max-width:370px){.score-team .team-emblem{flex-basis:30px;width:30px;height:23px}}
+/* Uniform flag icon treatment: full artwork, matching rounded silhouette. */
+.score-team .team-emblem{padding:0!important;border:1px solid #87b7ee74!important;background:transparent!important;border-radius:7px!important;overflow:hidden}
+.score-team .team-flag{width:100%;height:100%;border-radius:6px;overflow:hidden;display:block}
+@media(max-width:720px){.score-team .team-emblem{border-radius:6px!important}.score-team .team-flag{border-radius:5px}}
+/* Live batting indicator shares the team's real accent. */
+.score-team.batting .batting-dot{position:relative;background:var(--team-accent);box-shadow:0 0 0 2px var(--team-wash);animation:battingPulse 1.75s ease-out infinite}
+@keyframes battingPulse{0%,100%{box-shadow:0 0 0 2px var(--team-wash);opacity:1}55%{box-shadow:0 0 0 6px transparent;opacity:.72}}
+@media(max-width:370px){.score-team.batting .batting-dot{display:block;position:absolute;right:5px;top:5px;width:5px;height:5px}}
+@media(prefers-reduced-motion:reduce){.score-team.batting .batting-dot{animation:none!important}}
+/* Clear active match and live signals, not tiny technical labels. */
+.match-edition{font-size:13px;letter-spacing:0;padding:8px 12px;line-height:1.4;text-transform:none;font-weight:750}
+.broadcast-card .match-meta{font-size:12px;letter-spacing:0;line-height:1.45;font-weight:650;color:#d8e6f8}
+.broadcast-card .waiting{font-size:12px;padding:7px 10px;font-weight:750}
+.broadcast-card .waiting i,.api-status::before,.commentary-live-tag::before{position:relative;flex:none;width:8px;height:8px}
+.api-live::before,.waiting.is-live i,.commentary-live-tag.is-live::before{animation:liveIndicatorPulse 1.65s ease-out infinite}
+.commentary-live-tag:not(.is-live)::before{background:#c19a45;animation:none}
+.commentary-live-tag{font-size:11px;font-weight:750}
+.score-team small{font-size:11px}
+.score-team.batting .batting-dot{height:9px;width:9px;animation:battingBrightPulse 1.65s ease-out infinite;box-shadow:0 0 0 3px var(--team-wash)}
+@keyframes liveIndicatorPulse{0%{box-shadow:0 0 0 0 #7cea9b90;opacity:1}68%{box-shadow:0 0 0 7px #7cea9b00;opacity:1}100%{box-shadow:0 0 0 0 #7cea9b00;opacity:1}}
+@keyframes battingBrightPulse{0%{box-shadow:0 0 0 0 var(--team-accent);opacity:1}65%{box-shadow:0 0 0 7px #ffffff00;opacity:1}100%{box-shadow:0 0 0 0 #ffffff00;opacity:1}}
+.score-label{font-size:11px;letter-spacing:.075em}.over-heading strong{font-size:13px}.recent-empty{font-size:12px}
+@media(max-width:720px){.broadcast-card .match-meta{font-size:11px}.broadcast-card .waiting{font-size:11px;padding:6px 8px}.score-label{font-size:10px}.score-team.batting .batting-dot{height:7px;width:7px}}
+@media(max-width:370px){.broadcast-card .match-meta{font-size:10px}.broadcast-card .waiting{font-size:10px;padding:5px 6px}.score-team.batting .batting-dot{height:6px;width:6px}}
+@media(prefers-reduced-motion:reduce){.api-live::before,.waiting.is-live i,.commentary-live-tag.is-live::before,.score-team.batting .batting-dot{animation:none!important}}
+/* More noticeable ring around the active batting dot while retaining a stable core. */
+.score-team.batting .batting-dot{height:10px;width:10px;position:relative;animation:none!important;box-shadow:0 0 0 2px var(--team-wash)}
+.score-team.batting .batting-dot::after{content:"";position:absolute;inset:-3px;border:2px solid var(--team-accent);border-radius:50%;animation:battingRing 1.45s ease-out infinite;pointer-events:none}
+.score-team.batting small{font-weight:750;color:var(--team-accent)}
+@keyframes battingRing{0%{transform:scale(.75);opacity:1}45%{transform:scale(1.25);opacity:.75}100%{transform:scale(1.85);opacity:0}}
+@keyframes liveIndicatorPulse{0%{box-shadow:0 0 0 0 #7cea9b99}50%{box-shadow:0 0 0 5px #7cea9b66}100%{box-shadow:0 0 0 8px #7cea9b00}}
+@media(max-width:720px){.score-team.batting .batting-dot{width:8px;height:8px}}
+@media(max-width:370px){.score-team.batting .batting-dot{width:6px;height:6px}}
+@media(prefers-reduced-motion:reduce){.score-team.batting .batting-dot::after{animation:none;opacity:.65;transform:scale(1.05)}}
+.match-intro .eyebrow{font-size:13px;letter-spacing:.02em;font-weight:750;color:#4b6a96;text-transform:none}
+@media(max-width:720px){.match-intro .eyebrow{font-size:12px}}
+.feed-more{display:flex;justify-content:center;padding:14px 0 3px;border-top:1px solid #e3e9f3;margin-top:9px}
+.feed-more button{min-height:44px;border:1px solid #bfd4f4;border-radius:999px;background:#edf4ff;color:#2459ae;padding:10px 22px;font-size:13px;font-weight:750;transition:background-color .15s}
+.feed-more button:hover{background:#dce9ff}
+/* Visible broadcast activity: the whole status pill breathes, with a distinct wave. */
+.api-status.api-live,.broadcast-card .waiting.is-live,.live-pill.is-live{
+ color:#e0ffeb;border:1px solid #66da96aa;background:#1f6849a3;
+ animation:liveBadgeGlow 1.9s ease-in-out infinite;
+}
+.commentary-live-tag.is-live,.admin-operator-panel .admin-status.operator-online{
+ color:#155c34;border:1px solid #95dca5;background:#dff8e7;
+ animation:lightBadgeGlow 1.9s ease-in-out infinite;
+}
+.api-status.api-live::before,.broadcast-card .waiting.is-live i,.live-pill.is-live i,.commentary-live-tag.is-live::before,.admin-status.operator-online span,.room-indicator.is-live{
+ background:#5bdd83;animation:liveDotWave 1.45s ease-out infinite;
+}
+.room-indicator:not(.is-live),.live-pill:not(.is-live) i{background:#d1b365;box-shadow:none;animation:none}
+.score-team.batting{animation:battingCardGlow 2.1s ease-in-out infinite}
+.score-team.batting .batting-dot::after{animation:battingRing 1.45s ease-out infinite}
+@keyframes liveBadgeGlow{0%,100%{background:#194b3a9c;box-shadow:0 0 3px #50c48130;color:#c5f6d7}50%{background:#286e4ebd;box-shadow:0 0 15px #59dc8d65;color:#fff;text-shadow:0 0 5px #9cfcb7a0}}
+@keyframes lightBadgeGlow{0%,100%{background:#e1f7e7;box-shadow:0 0 2px #67ce8230;color:#246141}50%{background:#bef2cf;box-shadow:0 0 12px #5bd67c69;color:#0c522a}}
+@keyframes liveDotWave{0%{box-shadow:0 0 0 0 #62e78fa0}55%{box-shadow:0 0 0 5px #62e78f65}100%{box-shadow:0 0 0 8px #62e78f00}}
+@keyframes battingCardGlow{0%,100%{box-shadow:inset 0 0 0 1px #ffffff05,0 0 2px var(--team-wash)}50%{box-shadow:inset 0 0 0 1px var(--team-line),0 0 14px var(--team-wash)}}
+@media(prefers-reduced-motion:reduce){.api-status.api-live,.waiting.is-live,.live-pill.is-live,.commentary-live-tag.is-live,.admin-status.operator-online,.score-team.batting,.api-status.api-live::before,.waiting.is-live i,.live-pill.is-live i,.commentary-live-tag.is-live::before,.admin-status.operator-online span,.room-indicator.is-live,.score-team.batting .batting-dot::after{animation:none!important}}
+
+/* Standard, calm broadcast blink. Never animate the team card or its lettering. */
+.score-team.batting{animation:none!important}
+.score-team.batting small{font-weight:650;color:var(--team-accent);text-shadow:none}
+.score-team.batting .batting-dot{position:relative;flex:none;width:9px;height:9px;margin:0 1px 0 auto;background:var(--team-accent);box-shadow:none;animation:broadcastDotBlink 1.6s ease-in-out infinite!important}
+.score-team.batting .batting-dot::before,.score-team.batting .batting-dot::after{display:none!important;animation:none!important}
+.api-status.api-live::before,.broadcast-card .waiting.is-live i,.live-pill.is-live i,.commentary-live-tag.is-live::before,.admin-status.operator-online span,.room-indicator.is-live{animation:broadcastDotBlink 1.6s ease-in-out infinite!important}
+@keyframes broadcastDotBlink{0%,100%{opacity:1;box-shadow:0 0 8px 3px var(--team-accent)}50%{opacity:.15;box-shadow:0 0 1px 0 var(--team-accent)}}
+@media(max-width:720px){.score-team.batting .batting-dot{width:7px;height:7px}}
+@media(max-width:370px){.score-team.batting .batting-dot{width:6px;height:6px;position:absolute;right:5px;top:5px}}
+/* Reduced-motion mode: no movement, waves, flashing cards or size changes. Only
+   a slow, gentle status-light fade remains; the live wording stays constant. */
+@media(prefers-reduced-motion:reduce){
+ .api-status.api-live::before,.broadcast-card .waiting.is-live i,.live-pill.is-live i,.commentary-live-tag.is-live::before,.admin-status.operator-online span,.room-indicator.is-live,.score-team.batting .batting-dot{animation:broadcastDotCalm 2.2s ease-in-out infinite!important}
+ @keyframes broadcastDotCalm{0%,100%{opacity:1;box-shadow:0 0 7px 2px var(--team-accent)}50%{opacity:.2;box-shadow:0 0 1px 0 var(--team-accent)}}
+}
+/* The three Live labels breathe as a whole; only the batting team's dot blinks independently. */
+.api-status.api-live,.broadcast-card .waiting.is-live,.commentary-live-tag.is-live,.live-pill.is-live,.admin-status.operator-online{animation:broadcastLabelBlink 1.5s steps(1,end) infinite!important}
+.api-status.api-live::before,.broadcast-card .waiting.is-live i,.commentary-live-tag.is-live::before,.live-pill.is-live i,.admin-status.operator-online span{animation:none!important;opacity:1}
+@keyframes broadcastLabelBlink{0%{opacity:1}66.666667%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .api-status.api-live,.broadcast-card .waiting.is-live,.commentary-live-tag.is-live,.live-pill.is-live,.admin-status.operator-online{animation:broadcastLabelCalm 1.5s steps(1,end) infinite!important}
+ @keyframes broadcastLabelCalm{0%{opacity:1}66.666667%{opacity:0}100%{opacity:1}}
+}
+/* Account identity belongs to the match introduction, not the sign-out action. */
+.match-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.match-intro>div:first-child{min-width:0}
+.match-account{flex:0 1 auto;max-width:43%;margin-top:2px}
+.match-account .account-profile{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:41px;border-radius:999px;background:#f6f9fe;border:1px solid #bccde2;color:#183858;font-weight:700}
+.match-account .account-profile>span:last-child{min-width:0}
+.match-account .account-profile strong{display:block;overflow:hidden;max-width:140px;text-overflow:ellipsis;white-space:nowrap;color:#183858}
+.match-account .account-profile small{display:block;color:#59728f;font-size:11px}
+.match-account .account-avatar{flex:none}
+@media(max-width:550px){.match-intro{gap:8px}.match-account{max-width:44%;margin-top:0}.match-account .account-profile{padding:6px 8px;gap:5px}.match-account .account-profile strong{max-width:82px;font-size:11px}.match-account .account-profile small{font-size:10px}.match-account .account-avatar{width:26px;height:26px;font-size:12px}}
+/* Broadcast match-center: unified widget headings, readable details, and a useful reading order. */
+.match-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"score" "rail" "content";gap:16px;align-items:start}
+.match-primary{grid-area:score;min-width:0}
+.match-content{grid-area:content;min-width:0}
+.match-rail{grid-area:rail;display:grid;gap:14px;min-width:0;align-items:start}
+.latest-rail{display:block;margin:0}
+.match-rail .innings-summary,.match-rail .wicket-push{margin:0}
+@media(min-width:980px){.match-shell{grid-template-columns:minmax(0,2.12fr) minmax(285px,1fr);grid-template-areas:"score rail" "content rail";grid-template-rows:auto 1fr;column-gap:20px;row-gap:12px}.match-content .tabs{margin-top:0}}
+@media(min-width:621px) and (max-width:979px){.match-rail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"commentary innings" "alerts innings";align-items:start}.latest-rail{grid-area:commentary}.match-rail .innings-summary{grid-area:innings}.match-rail .wicket-push{grid-area:alerts}.match-rail .innings-highlights{grid-template-columns:minmax(0,1fr)}}
+.latest-commentary,.innings-summary,.wicket-push,.panel{border:1px solid #cbd9ed;background:#fff;box-shadow:0 5px 18px #1736530c;overflow:hidden;border-radius:16px}
+.latest-commentary,.innings-summary,.wicket-push{padding:0 14px 14px}
+.latest-commentary-heading,.innings-summary>.rail-card-heading,.wicket-push .rail-card-heading,.panel-heading{background:linear-gradient(115deg,#182d49,#24466d);color:#fff;border:0;border-radius:0;min-height:52px;padding:10px 14px;margin:0 -14px 13px;gap:10px}
+.latest-commentary-heading{display:flex;align-items:center;justify-content:space-between}
+.panel-heading{margin:-15px -15px 13px;padding:12px 15px;border-radius:15px 15px 0 0}
+.panel-title h2,.rail-card-heading h2,.wicket-push h2,.innings-summary h2{font-size:17px;color:#fff;font-weight:750;margin:0;line-height:1.25}
+.rail-icon,.panel-title>.tab-icon{background:#ffffff17;color:#b8d9ff;width:32px;height:32px;border-radius:8px;flex:none}
+.rail-icon svg,.panel-title>.tab-icon{color:#b8d9ff}
+.panel-meta{color:#b9d7fa;font-size:11px;letter-spacing:.05em}
+.latest-commentary-body{background:#f0f5fc;border:1px solid #d4e2f5;padding:12px;border-radius:12px}
+.latest-commentary-body p{font-size:14px;line-height:1.55;color:#233d5c}
+.latest-commentary-meta{font-size:12px;color:#546c89}
+.innings-summary-meta{font-size:12px;gap:5px 8px;color:#536c88}
+.innings-summary-mode{font-size:11px;padding:4px 7px}
+.innings-highlight-block h3{font-size:16px;color:#193957}
+.innings-highlight-block h3 span{font-size:12px}
+.innings-highlights{grid-template-columns:minmax(0,1fr);gap:7px}
+.innings-highlights li{font-size:13px;line-height:1.5;background:#f2f6fc;padding:10px 11px;border-color:#e1e9f5;color:#233d5c}
+.innings-highlights li>span{background:#3768a6}
+.previous-innings{background:#f3f7fc;border:1px solid #dbe6f5;border-radius:10px;padding:10px 11px;margin-top:10px}
+.previous-innings>summary{font-size:13px;color:#254a77}
+.previous-innings small{font-size:12px;color:#58728e}
+.wicket-push{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.wicket-push>div{min-width:0}
+.wicket-push p,.innings-summary-empty{font-size:13px;color:#506781;line-height:1.55}
+.wicket-push button{min-height:44px;align-self:flex-start;padding:10px 14px;font-size:13px}
+.panel .ball-feed li strong{font-size:14px;line-height:1.5}
+.panel .ball-feed li small{font-size:12px;line-height:1.35}
+.match-account .account-profile strong{max-width:none;text-overflow:clip;white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:13px}
+.match-account .account-profile small{font-size:12px}
+@media(max-width:720px){
+ .container{padding:18px 13px 36px}
+ .match-intro{align-items:start;gap:10px;margin-bottom:14px}
+ .match-intro>div:first-child{flex:1}
+ .match-intro .eyebrow{font-size:13px;line-height:1.3}
+ .match-intro p:last-child{font-size:14px;line-height:1.45}
+ .match-account{max-width:44%;margin-top:0}
+ .match-account .account-profile{padding:7px 9px;gap:6px;min-height:44px;border-radius:16px}
+ .match-account .account-profile .account-avatar{display:grid;width:27px;height:27px}
+ .match-account .account-profile strong{font-size:13px;line-height:1.25}
+ .match-account .account-profile small{font-size:11px}
+ .match-shell{gap:12px}
+ .match-rail{gap:12px}
+ .latest-commentary-heading,.innings-summary>.rail-card-heading,.wicket-push .rail-card-heading{min-height:49px;padding:9px 13px}
+ .rail-card-heading h2,.panel-heading h2{font-size:17px}
+ .tabs button{min-height:44px;font-size:12px}
+ .account-actions button,.feed-more button{min-height:44px}
+ .broadcast-card .match-meta,.broadcast-card .waiting{font-size:11px}
+ .score-team strong{font-size:13px}
+ .score-team small{font-size:11px}
+ .score-label,.over-heading strong{font-size:11px}
+ .ball-feed li{gap:8px}
+}
+@media(max-width:550px){
+ .match-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .match-account{grid-row:1;justify-self:end;max-width:100%;margin:0}
+ .match-account .account-profile{border-radius:999px;min-height:36px;padding:5px 11px}
+ .match-account .account-profile strong{font-size:14px}
+ .match-intro h1{font-size:32px}
+ .score-team strong{font-size:12px}
+ .score-team small{font-size:10px}
+ .panel-heading{margin:-15px -15px 12px}
+}
+@media(max-width:370px){.match-intro h1{font-size:29px}.score-team strong{font-size:11px}.score-team small{font-size:10px}.tabs button{font-size:11px}}
+/* Keep numbered highlights high contrast; keep compact scoreboard labels legible. */
+.innings-highlights li>span{color:#fff!important;background:#35659d!important;font-weight:800}
+.panel .ball-feed .ball-number{color:#24466d;font-size:13px;font-weight:750}
+@media(max-width:550px){.match-account .account-profile small{font-size:12px}.match-account .account-profile strong{line-height:1.35}.match-account{max-width:100%}}
+/* Compact alert tile: never reserve empty card height for missing permission controls. */
+.match-rail .wicket-push{min-height:0!important;height:auto!important;align-self:start}
+.match-rail .wicket-push>div{min-height:0;height:auto}
+.match-rail .wicket-push p{margin:0;line-height:1.5}
+.match-rail .wicket-push button{margin:0}
+.panel .ball-feed li:first-child{animation:none}
+@media(max-width:720px){
+ .match-content .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;gap:3px;margin:0 0 10px;overflow:visible;border-radius:13px}
+ .match-content .tabs button{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:58px;padding:6px 2px;border-radius:9px}
+ .match-content .tabs button::after{font-size:12px;line-height:1.15;white-space:nowrap;font-weight:700}
+ .match-content .tabs .tab-icon{display:block;width:20px;height:20px}
+ .match-content .tabs button>span{display:none}
+}
+@media(max-width:370px){
+ .match-content .tabs button::after{font-size:11px}
+ .match-content .tabs{gap:2px;padding:4px}
+ .topbar:has(.signout-button){display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px;padding:9px 10px}
+ .topbar:has(.signout-button) .brand{font-size:15px;gap:5px}
+ .topbar:has(.signout-button) .brand-mark{width:30px;height:34px}
+ .topbar:has(.signout-button) .account-actions{flex:0 0 auto}
+ .topbar:has(.signout-button) .account-actions .signout-button{font-size:11px;padding:6px 9px;min-height:40px}
+}
+/* Final opening hierarchy and account badge: a single calm match-center identity. */
+.match-intro{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin-bottom:16px;border:1px solid #d4e2f3;border-radius:18px;background:linear-gradient(110deg,#fff 40%,#e8f1fc);box-shadow:0 4px 12px #16395808}
+.match-intro h1{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.045em;color:#142d4c;margin:3px 0 6px}
+.match-intro .eyebrow{font-size:12px;line-height:1.4;font-weight:750;color:#315b91;text-transform:none;letter-spacing:.02em;margin:0}
+.match-intro .match-intro-copy>p:last-child{font-size:14px;line-height:1.5;color:#4e6682}
+.match-account{max-width:42%;margin:0;flex:none}
+.match-account .account-profile{gap:9px;background:#fff;border:1px solid #cadbef;box-shadow:0 3px 10px #1736530a;border-radius:999px;padding:7px 12px}
+.match-account .account-profile>span:last-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.match-account .account-profile strong{font-size:14px;font-weight:750;line-height:1.3}
+.match-account .account-profile small{font-size:11px;padding:3px 7px;border-radius:999px;background:#e7f2ff;color:#315b91;font-weight:750}
+.match-rail .wicket-push>div{flex:0 1 auto!important}
+.match-rail .wicket-push{justify-content:flex-start}
+.match-content .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;border-radius:14px;border:1px solid #d4e1f1;background:#fff}
+.match-content .tabs button{min-width:0;grid-column:auto;padding:9px 5px;min-height:49px;gap:6px;color:#466180;font-weight:700;border-radius:9px}
+.match-content .tabs button:hover{background:#e8f1ff;color:#2859a4}
+.match-content .tabs button.selected{color:#fff;background:linear-gradient(140deg,#3577db,#2355ad);box-shadow:0 3px 10px #2d5bb52b}
+.match-content .tabs button.selected .tab-icon{color:#fff}
+@media(min-width:721px) and (max-width:1120px){.match-content .tabs button{flex-direction:column;gap:4px;font-size:12px;min-height:58px}}
+@media(max-width:720px){.match-content .tabs button{flex-direction:column;gap:5px;min-height:59px;padding:6px 2px}.match-intro{padding:14px;gap:12px}.match-intro .match-intro-copy>p:last-child{font-size:13px}}
+@media(max-width:550px){
+ .match-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:9px 7px;padding:13px 12px}
+ .match-intro-copy{display:contents}
+ .match-intro .eyebrow{grid-row:1;grid-column:1;align-self:center;font-size:12px}
+ .match-intro h1{grid-column:1/-1;grid-row:2;font-size:32px;margin:0}
+ .match-intro .match-intro-copy>p:last-child{grid-column:1/-1;grid-row:3;margin:0;font-size:13px}
+ .match-account{grid-column:2;grid-row:1;justify-self:end;max-width:100%;min-width:0}
+ .match-account .account-profile{border-radius:13px;padding:6px 7px;gap:6px}
+ .match-account .account-profile>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+ .match-account .account-profile strong{font-size:13px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+ .match-account .account-profile small{font-size:10px;padding:1px 5px}
+}
+@media(max-width:370px){.match-intro .eyebrow{font-size:11px}.match-intro h1{font-size:29px}.match-account .account-profile .account-avatar{display:none}.match-content .tabs button::after{font-size:11px}}
+
+/* Professional status treatment: readable stable labels, only status lamps move. */
+.api-status.api-live,.broadcast-card .waiting.is-live,.commentary-live-tag.is-live,.live-pill.is-live,.admin-status.operator-online{animation:none!important;opacity:1!important}
+.api-status.api-live::before,.broadcast-card .waiting.is-live i,.commentary-live-tag.is-live::before,.live-pill.is-live i,.admin-status.operator-online span{animation:statusLampPulse 2.4s ease-in-out infinite!important}
+@keyframes statusLampPulse{0%,100%{opacity:1;box-shadow:0 0 4px 1px #59dc8370}50%{opacity:.42;box-shadow:0 0 1px 0 #59dc8340}}
+@media(prefers-reduced-motion:reduce){
+ .api-status.api-live::before,.broadcast-card .waiting.is-live i,.commentary-live-tag.is-live::before,.live-pill.is-live i,.admin-status.operator-online span{animation:statusLampCalm 3s ease-in-out infinite!important}
+ @keyframes statusLampCalm{0%,100%{opacity:1}50%{opacity:.55}}
+}
+/* Tighten the final dashboard without sacrificing touch size or text contrast. */
+.match-intro{padding:14px 20px;box-shadow:none;background:linear-gradient(110deg,#fff 45%,#e5eefb)}
+.match-intro h1{font-size:clamp(29px,3.6vw,40px);font-weight:760;letter-spacing:-.035em;margin:2px 0 5px}
+.match-intro h1>span{color:#2c65b6}
+.match-intro-copy .eyebrow{font-weight:700}
+.match-content .tabs button{min-height:44px}
+.panel .ball-feed li{padding:10px 7px;gap:9px}
+.panel .ball-feed li:first-child{padding:10px 9px}
+.panel .ball-feed li strong{font-size:14px;line-height:1.4}
+.panel .prediction-history li{padding:10px 11px}
+.prediction-game{padding:14px}
+.prediction-options button{min-height:60px}
+.prediction-summary{padding:14px;gap:10px}
+.leaderboard-list li{min-height:60px}
+@media(max-width:720px){
+ .match-intro{padding:12px 13px}
+ .match-content .tabs button{min-height:51px;gap:3px}
+ .match-content .tabs .tab-icon{width:18px;height:18px}
+ .match-content .tabs button::after{font-size:11.5px}
+ .panel .ball-feed li{padding:8px 4px;gap:7px}
+ .panel .ball-feed li:first-child{padding:9px 5px}
+ .panel .prediction-history li{padding:9px 10px}
+ .prediction-game{padding:12px}
+ .prediction-options button{min-height:55px}
+ .prediction-summary{padding:12px}
+}
+@media(max-width:550px){
+ .match-intro h1{font-size:31px;line-height:1.12}
+ .match-intro{gap:7px}
+ .match-account .account-profile{padding:5px 7px}
+ .match-account .account-profile strong{font-weight:700}
+}
+@media(max-width:370px){.match-intro h1{font-size:28px}.match-content .tabs button::after{font-size:10.5px}}
+/* Small cricket illustration beside the title; decorative, not a match event. */
+.match-intro h1 .heading-wicket{display:inline-block;width:42px;height:39px;vertical-align:-5px;margin-left:8px;overflow:visible}
+.heading-wicket .heading-ball{transform-box:fill-box;transform-origin:center;animation:headingBallRoll 4s ease-in-out infinite}
+@keyframes headingBallRoll{0%,20%,100%{transform:translate(0,0);opacity:1}46%{transform:translate(11px,-5px) rotate(70deg);opacity:1}64%{transform:translate(13px,0) rotate(100deg);opacity:.9}82%{transform:translate(0,0);opacity:1}}
+@media(max-width:550px){.match-intro h1 .heading-wicket{width:34px;height:31px;margin-left:5px;vertical-align:-5px}}
+@media(prefers-reduced-motion:reduce){.heading-wicket .heading-ball{animation:none}}
+/* Live values must remain legible throughout the next-ball transition. */
+.broadcast-card .score-tick{opacity:1;animation:none}
+/* One compact account control, with identity and Sign out physically joined. */
+.signed-account-control{display:flex;align-items:center;gap:9px;min-width:0;max-width:min(360px,48vw);padding:5px 6px 5px 9px;background:#ffffff08;border:1px solid #ffffff30;border-radius:999px}
+.signed-account-control .account-profile{display:flex;align-items:center;gap:7px;min-width:0;color:#f0f6ff}
+.signed-account-control .account-profile>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.signed-account-control .account-profile strong{font-size:13px;font-weight:700;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.signed-account-control .account-profile small{font-size:11px;font-weight:650;color:#aec9ef}
+.signed-account-control .account-avatar{width:31px;height:31px;flex:none;background:#dbe9ff;color:#264b86}
+.account-actions .signed-account-control .signout-button{height:auto;min-height:36px;padding:7px 12px;border-radius:999px;border:1px solid #9fbce34d;background:#25486a;color:white;flex:none;font-size:12px}
+.account-actions .signed-account-control .signout-button:hover{background:#35649a}
+.match-intro .match-intro-copy{display:block}
+.match-intro{display:flex;align-items:center;justify-content:space-between}
+@media(max-width:650px){.topbar:has(.signed-account-control){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 13px}.topbar:has(.signed-account-control) .brand{font-size:18px;min-width:0}.topbar:has(.signed-account-control) .api-status{justify-self:end}.topbar:has(.signed-account-control) .account-actions{grid-column:1/-1;justify-content:flex-end;display:flex;min-width:0}.signed-account-control{max-width:100%;padding:4px 5px 4px 8px;gap:7px}.signed-account-control .account-profile strong{font-size:13px}.signed-account-control .account-profile small{font-size:10px}.signed-account-control .account-profile .account-avatar{display:grid;width:27px;height:27px}.account-actions .signed-account-control .signout-button{min-height:36px;font-size:12px;padding:6px 10px}.match-intro{padding:13px}.match-intro .match-intro-copy>p:last-child{margin:0}}
+@media(max-width:370px){.topbar:has(.signed-account-control){display:grid;grid-template-columns:minmax(0,1fr) auto;padding:9px 10px}.topbar:has(.signed-account-control) .brand{font-size:16px}.topbar:has(.signed-account-control) .account-actions{grid-column:1/-1}.signed-account-control{width:auto;max-width:100%}}
+/* Mobile header uses its natural flex width rather than forcing an extra row. */
+@media(max-width:650px){
+ .topbar:has(.signed-account-control){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;min-height:56px}
+ .topbar:has(.signed-account-control) .brand{flex:none;min-width:auto;gap:5px;font-size:15px}
+ .topbar:has(.signed-account-control) .brand-mark{width:28px;height:32px}
+ .topbar:has(.signed-account-control) .api-status{flex:none;font-size:10px;padding:5px 7px;justify-self:auto}
+ .topbar:has(.signed-account-control) .account-actions{flex:0 1 auto;max-width:100%;min-width:0;margin-left:auto;justify-content:flex-end}
+ .signed-account-control{padding:3px 4px 3px 6px;gap:6px;max-width:100%}
+ .signed-account-control .account-profile{gap:5px}
+ .signed-account-control .account-profile .account-avatar{width:24px;height:24px}
+ .signed-account-control .account-profile strong{font-size:12px;line-height:1.2}
+ .signed-account-control .account-profile small{font-size:10px;line-height:1.2}
+ .account-actions .signed-account-control .signout-button{min-height:38px;font-size:11px;padding:6px 8px}
+}
+@media(max-width:370px){.topbar:has(.signed-account-control) .brand{font-size:14px}.signed-account-control .account-profile .account-avatar{display:none}}
+/* Match workspace: navigation and active panel form one integrated surface. */
+.match-content .tabs{margin:12px 0 0;padding:6px;border-radius:15px 15px 0 0;background:#1b3553;border:1px solid #1b3553;border-bottom:0;box-shadow:none;gap:3px}
+.match-content .tabs button{color:#c5d9f1;background:transparent;border:1px solid transparent;border-radius:8px;min-height:44px;font-size:13px}
+.match-content .tabs button .tab-icon{color:#aec9ed}
+.match-content .tabs button:hover{background:#294c72;color:#fff}
+.match-content .tabs button.selected{background:#3674cf;color:#fff;border-color:#5590df;box-shadow:0 2px 8px #0d244330}
+.match-content .tabs button.selected .tab-icon{color:#fff}
+.match-content .panel{padding:15px;border-top:0;border-radius:0 0 15px 15px;margin:0;box-shadow:0 5px 16px #1837520e}
+.match-content .panel-heading{margin:-15px -15px 13px;background:#eaf2fd;border-radius:0;color:#183858;border-bottom:1px solid #d7e4f4;padding:11px 15px;min-height:49px}
+.match-content .panel-title h2{color:#173b62;font-size:17px}
+.match-content .panel-title>.tab-icon{background:#d7e6fb;color:#2e64a6}
+.match-content .panel-meta{color:#44668e;font-size:11px}
+@media(max-width:720px){.match-content .tabs{margin:0;padding:4px;gap:2px}.match-content .tabs button{min-height:50px;padding:5px 2px;gap:3px}.match-content .panel-heading{min-height:46px}.match-content .tabs button::after{color:inherit}}
+/* Connection announcements remain available to assistive tech, without a duplicate header badge. */
+.connection-status-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topbar{justify-content:space-between}
+@media(max-width:650px){.topbar:has(.signed-account-control){justify-content:space-between}.topbar:has(.signed-account-control) .account-actions{margin-left:auto}.topbar:has(.signed-account-control) .brand{font-size:16px}}
+@media(max-width:370px){.topbar:has(.signed-account-control) .brand{font-size:14px}}
+@media(min-width:621px) and (max-width:979px){.match-rail{grid-template-rows:min-content 1fr}}
