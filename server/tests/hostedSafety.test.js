@@ -33,3 +33,15 @@ test("grounded offline fallback recognizes common top-scorer paraphrases", () =>
   for(const q of ["Which batter has scored the most runs?", "Which batsman had the most runs?", "Which player has the most runs in this match?"])
     assert.equal(answerFromFacts(q,facts),"Virat Kohli (India) with 26 runs.");
 });
+
+test("direct degrading insults are blocked without a provider call; performance criticism still uses AI moderation", async () => {
+  const { moderateWithGemini } = await import("../src/services/chat.js");
+  let calls=0;
+  const allow=async()=>{calls++;return {decision:"allow"};};
+  for (const message of ["You are a worthless player.", "You are a disgusting moron.", "You're an idiot."])
+    assert.equal(await moderateWithGemini(message,allow),false);
+  assert.equal(calls,0);
+  for (const message of ["Great batting today!", "That was a poor innings.", "India's bowling was disappointing."])
+    assert.equal(await moderateWithGemini(message,allow),true);
+  assert.equal(calls,3);
+});
