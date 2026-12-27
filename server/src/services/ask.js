@@ -19,7 +19,7 @@ const questions = {
 };
 function localIntent(question) {
   const q = question.toLowerCase().trim().replace(/[?!.]+$/,"");
-  if (/^(who is (the )?(top|highest) scorer|top scorer|highest scorer|who scored the most runs)( in (this|the) match)?$/.test(q)) return "topScorer";
+  if (/^(who is (the )?(top|highest) scorer|top scorer|highest scorer|who (has )?scored the most runs|which (batter|batsman|player) (has |had )?(scored )?(the )?(most runs|highest score))( in (this|the|the current) match)?$/.test(q)) return "topScorer";
   if (/^(what is (the )?(current |live )?score|current score|live score|score|what is the score now)$/.test(q)) return "score";
   if (/^(what is (the )?(current )?run rate|current run rate|run rate)$/.test(q)) return "runRate";
   if (/^(how many wickets (have fallen|are down)|wickets|current wickets)$/.test(q)) return "wickets";

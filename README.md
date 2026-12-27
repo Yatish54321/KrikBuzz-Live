@@ -2,7 +2,7 @@
 
 A responsive, real-time **simulated T20** India vs Australia match center. React/Vite, Node/Express, MongoDB, WebSockets, JWT/bcrypt and Gemini.
 
-**Live demo:** deployment pending.
+**Live demo:** https://krikbuzz-live-mgla.onrender.com
 
 ## Setup
 
@@ -49,14 +49,14 @@ For local setup, copy server/.env.example to server/.env and configure the same 
 | Requirement | Status |
 |---|---|
 | M1 Auth & roles | Implemented; JWT, bcrypt, server role checks |
-| M2 Live feed | Implemented; persisted sequence, legal overs, scoring, looping scenarios |
-| M3 Realtime & replay | Local 50-client test: max 57 ms, ordered reconnect pass; hosted test pending |
+| M2 Live feed | Implemented; hosted MongoDB replay and scorecard verified across 92 deliveries |
+| M3 Realtime & replay | Hosted 50 clients: max 514 ms, p95 297 ms, 10 ordered reconnects; local max 57 ms |
 | M4 Predictions | Implemented; one per over, lock, 10/3/0 points, live leaderboard |
 | M5 Chat | Implemented; 5/10s per account; AI moderation, actual local 201/422 checks |
-| M6 AI | Grounded nonblocking commentary, Ask and moderation; hosted quota verification pending |
+| M6 AI | Grounded nonblocking commentary, Ask and moderation; live Gemini verified; factual fallback on quota exhaustion |
 | M7 Product quality | Mobile/tablet/desktop, all five panels and error/empty states tested |
 | G1 / G2 | Optional Redis relay and three-highlight innings summary implemented; live two-instance test pending |
-| Bonus | Offline scorecard tested locally; wicket push and voice implemented, real-device verification pending |
+| Bonus | Real-device wicket push, offline scorecard and voice Ask confirmed during hosted demo |
 
 ## Required API
 
@@ -85,7 +85,7 @@ npm run build --prefix client
 node server/qa/production-smoke.mjs
 ```
 
-Local results: **43/43 server tests**, **2/2 offline tests**, production build and 320/390/768/1440 px browser checks passed. Browser QA: `node client/qa/scorecardFinal.mjs` with local app running.
+Local results: **46/46 server tests**, **2/2 offline tests**, production build and 320/390/768/1440 px browser checks passed. Browser QA: `node client/qa/scorecardFinal.mjs` with local app running.
 
 ## AI usage log
 
@@ -94,6 +94,8 @@ Local results: **43/43 server tests**, **2/2 offline tests**, production build a
 | ChatGPT / Codex | Development assistance, tests, documentation | Reviewed code and actual local results |
 | Gemini Developer API | Commentary, Ask, moderation, innings highlights | Structured validated output, recorded facts only, nonblocking queues, labelled fallback; moderation fails closed |
 | Browser Speech Recognition API | Optional voice Ask | User reviews transcription before submitting |
+
+Free-tier quota: automatic commentary is paced to one Gemini request per 10-minute slot and innings highlights to one per 30-minute slot (up to 192 background requests/day). MongoDB slot reservations survive restarts; other deliveries retain factual commentary. Ask and moderation retain their own rate limits and remain subject to the provider quota.
 
 See [architecture.md](architecture.md) and [Redis scaling](server/redis-scaling.md).
 

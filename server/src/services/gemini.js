@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { createPacedBackgroundBudget, reserveBackgroundSlot } from "./backgroundQuota.js";
 
 export class ProviderUnavailable extends Error {
   constructor() { super("Gemini temporarily unavailable"); this.name = "ProviderUnavailable"; }
@@ -59,8 +60,14 @@ export function createBackgroundGeminiBudget(limit = process.env.AI_AUTO_COMMENT
   };
 }
 const backgroundBudget = createBackgroundGeminiBudget();
-export const backgroundGeminiAvailable = () => backgroundBudget.available();
-export const claimBackgroundGenerator = () => backgroundBudget.claim();
+const productionSummary = createPacedBackgroundBudget({
+  kind: "summary", intervalMs: 30 * 60_000, reserve: reserveBackgroundSlot, getGenerator: configuredGenerator
+});
+const productionCommentary = createPacedBackgroundBudget({
+  kind: "commentary", intervalMs: 10 * 60_000, reserve: reserveBackgroundSlot, getGenerator: configuredGenerator
+});
+export const backgroundGeminiAvailable = () => process.env.NODE_ENV === "production" ? productionSummary.available() : backgroundBudget.available();
+export const claimBackgroundGenerator = () => process.env.NODE_ENV === "production" ? productionSummary.claim() : backgroundBudget.claim();
 
 // Optional commentary-only preview cap. Match number comes from the persisted
 // simulator delivery and spans both innings. Older queued deliveries cannot
@@ -96,5 +103,5 @@ const commentaryBudget = createPerMatchCommentaryBudget(
   process.env.NODE_ENV === "production" ? "" : process.env.AI_AUTO_COMMENTARY_PER_MATCH_LIMIT,
   backgroundBudget
 );
-export const commentaryGeminiAvailable = ball => commentaryBudget.available(ball);
-export const claimCommentaryGenerator = ball => commentaryBudget.claim(ball);
+export const commentaryGeminiAvailable = ball => process.env.NODE_ENV === "production" ? productionCommentary.available() : commentaryBudget.available(ball);
+export const claimCommentaryGenerator = ball => process.env.NODE_ENV === "production" ? productionCommentary.claim() : commentaryBudget.claim(ball);
