@@ -31,15 +31,18 @@ Copy [server/.env.example](server/.env.example) to `server/.env`. Set `MONGO_URI
 ## Test logins
 
 - Fan: register using Sign up; role is enforced by the server.
+- Guest: live scores and rankings are available without login.
+
 ### Demo Admin
 
 The following credentials are intentionally shared for evaluator testing on a **disposable demo database only**. Do not reuse them for real accounts.
 
 | Role | Email | Password |
 |---|---|---|
+| Admin | `admin@gmail.com` | `test@admin` |
 
 For local setup, copy server/.env.example to server/.env and configure the same demo ADMIN_EMAIL and ADMIN_PASSWORD values before starting the server against a fresh demo database. For the hosted demo, set the same values in Render Environment settings. Then choose Sign in to access the Admin role.
-- Guest: live scores and rankings are available without login.
+
 
 ## Feature status
 
